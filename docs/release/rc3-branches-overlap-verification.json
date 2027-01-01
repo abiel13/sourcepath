@@ -115,9 +115,7 @@
       },
       "site": "src/server/http.ts:11:3",
       "span": "ca530b1f-2831-48d4-a04f-64741ccc95b8",
-      "taken": [
-        "yes"
-      ]
+      "taken": ["yes"]
     }
   },
   "first": {
@@ -236,19 +234,11 @@
       },
       "site": "src/server/http.ts:11:3",
       "span": "ba6d5cba-ef67-4302-908f-85e4d3cc0d22",
-      "taken": [
-        "yes"
-      ]
+      "taken": ["yes"]
     }
   },
-  "dispatchOrder": [
-    "A",
-    "B"
-  ],
-  "browserCompletionOrder": [
-    "B",
-    "A"
-  ],
+  "dispatchOrder": ["A", "B"],
+  "browserCompletionOrder": ["B", "A"],
   "validationFailure": {
     "status": 400,
     "clientRejected": true,
@@ -269,10 +259,7 @@
       },
       "site": "src/server/http.ts:11:3",
       "span": "c666fe23-d8c5-4fd3-b53c-06bdb998308f",
-      "taken": [
-        "yes",
-        "no"
-      ]
+      "taken": ["yes", "no"]
     }
   },
   "update": {
