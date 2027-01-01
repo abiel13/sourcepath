@@ -1,3 +1,3 @@
-# Your retrieval exercise
+# Retrieval modules
 
-Implement your future retrieval boundary here. Start by designing an interface and test cases in isolation. No indexing, parsing, embeddings, retrieval, model calls, or evaluation is implemented.
+The service indexes TypeScript source, chunks and embeds text, and ranks matches with semantic and keyword search. The embedding cache stays on the local machine. See the [technical reference](../../../../../docs/architecture.md) for boundaries and privacy details.

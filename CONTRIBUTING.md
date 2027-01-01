@@ -1,17 +1,14 @@
 # Contributing
 
-Use the versions in .nvmrc and .python-version, npm 10.9.4 and uv 0.7.5. Run npm ci and uv sync --locked --project services/retrieval, then npm run check. Install Chromium with npx playwright install chromium and run npm run smoke -w @sourcepath/inspector.
+Use Node 22.21.1, npm 10.9.4, Python 3.13.2 and uv 0.7.5. From the repository root run
 
-Use conventional commits such as feat(inspector): add source panel. Husky runs lint-staged and commitlint. Keep changes focused and add regression coverage. Discuss architecture changes before expanding the API boundary.
+```bash
+npm ci
+uv sync --locked --project services/retrieval
+npm run check
+npm run smoke -w @sourcepath/inspector
+```
 
-Run `npm audit` and `npm audit --omit=dev` with registry access. For the
-locked Python audit, follow the commands in the Check workflow. Run mutation
-tests against disposable fixtures and databases. Keep generation disabled in
-automated tests. Review [third-party notices](THIRD_PARTY_NOTICES.md) when
-changing dependencies or adding assets.
+Install Playwright Chromium with `npm run browser:install -w @sourcepath/inspector` before the smoke suite. Use synthetic fixtures and disposable databases for mutation tests. Run `npm run hooks:check` to verify commit hooks.
 
-Before making the repository public, configure branch protection to require the Check job, review approvals and resolved conversations. Remote CI must be verified on an actual pull request.
-
-Compatibility proposals should use minimal synthetic fixtures. A platform or bundler can be added to the support matrix after packaged installation, real tracing, source navigation and production isolation are verified. Recommended branch protection requires the Check workflow and one review on the default branch.
-
-When starting retrieval outside the CLI, set `SOURCEPATH_PROJECT_ROOT` to the absolute path of the project you authorize. The API rejects inspection requests when no project is configured.
+For changes to instrumentation, include behavior tests and a production build check. Describe the supported syntax and any gaps in the pull request. Compatibility proposals should include a minimal reproducible fixture. Report vulnerabilities through the private reporting channel in [SECURITY.md](SECURITY.md).

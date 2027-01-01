@@ -35,7 +35,7 @@ jobs:
           node scripts/pack-release.mjs "$RUNNER_TEMP/package"
           cp -R tests/fixtures/independent-next "$RUNNER_TEMP/fixture"
           cd "$RUNNER_TEMP/fixture"
-          npm install --save-dev "$RUNNER_TEMP/package/sourcepath-local-0.1.0-alpha.1.tgz"
+          npm install --save-dev "$RUNNER_TEMP/package/sourcepath-local-0.1.1-alpha.1.tgz"
           npm audit
           npm audit --omit=dev
           npx --no-install sourcepath doctor

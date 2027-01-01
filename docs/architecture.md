@@ -1,34 +1,44 @@
-# Architecture
+# Technical reference
 
-The Next.js inspector owns session-only connection input and presentation. It accepts loopback HTTP URLs and absolute path strings. The iframe is sandboxed with scripts, forms and its own origin enabled for interaction. The inspector rejects its own port and sets frame-ancestor protection. Browser framing restrictions remain in force. Loading an iframe cannot prove that the target rendered successfully, so the open-app fallback is always available.
+## Process and setup
 
-The FastAPI service exposes GET /health and POST /inspect. The owner's retrieval implementation uses the selected project path and query to return ranked source matches. The inspector validates the response shape at its boundary. CORS permits only the local inspector origins.
+The CLI detects the supported Next.js version, `src/app` layout and explicit Webpack development script. Setup creates a removable config when no Next config exists. Existing configs can import `withSourcepath` from the path supplied in `SOURCEPATH_ADAPTER_PATH` when `SOURCEPATH_INSTRUMENT=1`. The adapter accepts the Next config and absolute project root. Pass `--existing-adapter` to the launcher after integrating it.
 
-Runtime tracing and retrieved context have separate UI labels. The opt-in Webpack adapter instruments supported development code. The bridge reports actual handler entry and trusted form submission, then correlates supported requests with server spans and SQLite operation metadata. Retrieval still ranks static source independently. The explicitly selected fixture is synthetic and cannot establish evidence.
+For an existing ESM config, preserve the current configuration and wrap it only
+when the launcher opts in.
 
-## Acceptance checklist
+```js
+import { createRequire } from "node:module";
 
-- [x] Clean locked installs and all local quality checks pass.
-- [x] Inspector and API start independently on loopback ports 3100 and 8100.
-- [x] Invalid URLs and traversal paths are rejected.
-- [x] Manual search renders the owner's actual ranked inspection response.
-- [x] An opt-in click adapter and validated message channel work in a browser fixture.
-- [x] Fixture is clearly synthetic; real sessions show empty evidence.
-- [x] Browser smoke and screenshots cover connection and fixture states.
-- [x] Pocket Ledger remains separate and its isolated copy renders in the preview.
+const require = createRequire(import.meta.url);
+const config = {}; // Keep your existing Next.js configuration here.
 
-See [local verification](verification.md) for results and limitations.
+export default process.env.SOURCEPATH_INSTRUMENT === "1" && process.env.SOURCEPATH_ADAPTER_PATH
+  ? require(process.env.SOURCEPATH_ADAPTER_PATH).withSourcepath(config, process.cwd())
+  : config;
+```
 
-## Nested execution
+Run `npx sourcepath run --existing-adapter` after applying the wrapper. Review
+the target's Next.js configuration requirements before enabling the adapter.
 
-See [nested execution tracing](nested-tracing.md) for the supported client and Node server transforms, context propagation, and evidence boundaries.
+The launcher starts the target on 3000, the inspector on 3100 and FastAPI on 8100, bound to loopback. `run --traces-only` skips Python initialization. The inspector connects to the target in an iframe. Browser framing policies can prevent embedding.
 
-See [observed data changes](data-changes.md) for the development-only Node SQLite adapter, correlation, and limits on what reaches the inspector.
+## Instrumentation and evidence
 
-See [branch evidence](branch-evidence.md) for stable source sites, request-specific alternatives, and the difference between unobserved and missing evidence.
+The development-only Webpack loader transforms supported client components and Node server modules. It adds markers at supported handler, function, await, branch and SQLite statement sites. Production and Edge builds do not receive the loader. Source locations refer to the original files.
 
-## Packaging and local runtime
+The preview bridge checks the message origin and source. Supported form submissions receive an interaction ID. Mutation requests carry a request ID and correlation header. Server spans use AsyncLocalStorage to retain parent relationships across supported asynchronous work. The response carries bounded metadata back to the inspector. Client await sites retain explicit submission context. The inspector matches events by interaction and request ID and displays incomplete evidence when events are missing.
 
-The CLI checks the target's Next.js version, explicit Webpack script and `src/app` layout. Setup creates a removable config only when none exists. Existing configs require the owner's explicit adapter integration. The launcher starts the target, inspector and optional retrieval service on loopback and scopes retrieval to the selected project. The installed archive contains the inspector source and adapter, with Python dependencies locked by uv.
+Branch sites identify supported if and try/catch alternatives. An unobserved alternative is scoped to the selected interaction. SQLite statement outcomes describe the direct operation. An explicit transaction may later roll back, so statement success does not establish a commit.
 
-The single-worker retrieval service initializes BGE on a cache miss. A lock serializes model initialization and cache updates across request threads, and an atomic replacement protects the local cache file. The lock does not provide coordination across multiple service processes. Generation is opt-in and its failure does not remove retrieved matches.
+## Retrieval and privacy
+
+The Python service accepts inspection requests for the project authorized by the launcher. It enumerates TypeScript source, chunks it, embeds text with BGE Small and combines semantic and keyword rankings using reciprocal rank fusion. The local cache contains source and query text with embeddings. It has no eviction and is intended for a single service worker.
+
+Trace payloads contain bounded metadata and source locations. They omit request bodies, arguments, return values and database values. Optional Gemini generation sends the query, ranked snippets and available handler and HTTP evidence to the configured provider. It starts disabled. Keep the cache local and review code for sensitive content before enabling generation.
+
+## Extension points and limits
+
+The Webpack adapter and loader own transform registration. The instrumentation modules own supported syntax and runtime helpers. Add a synthetic fixture and a production-isolation test when extending a transform. The typed API contracts define the inspector and retrieval boundary.
+
+Turbopack, Edge, production tracing, arbitrary React state and unsupported callback or request shapes are outside the verified scope. Missing events can leave traces incomplete. Local source links target VS Code.

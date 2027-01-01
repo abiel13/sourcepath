@@ -1,8 +1,0 @@
-{
-  "production": {
-    "status": 201,
-    "traceHeaders": false,
-    "bridgeLoaded": false,
-    "forcedMarkerResponse": 422
-  }
-}
