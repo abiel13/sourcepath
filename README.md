@@ -4,18 +4,18 @@ Sourcepath is a local-first inspector for understanding an unfamiliar applicatio
 
 See the [engineering walkthrough](docs/engineering-walkthrough.md) for the architecture, retrieval evaluation, and verification approach.
 
-## Install the local candidate
+## Install
 
-This version is distributed as an unpublished tarball for local verification. From this checkout, create it with `node scripts/pack-release.mjs`, or use the supplied `sourcepath-local-0.1.0-rc.3.tgz`.
+Install Sourcepath from npm in your supported application's directory.
 
 Use Node 22.21.1, npm 10.9.4, Python 3.13.2 and uv 0.7.5. The first retrieval
 run may download the BGE Small model. Existing local caches are reused. The
-verified platform is Windows x64.
+verified platform is Windows x64. macOS and Linux runtime compatibility remain unverified. Linux CI covers repository checks and a packaged CLI lifecycle.
 
 From a supported application's directory, with its dependencies installed:
 
 ```powershell
-npm install --save-dev C:/path/to/sourcepath-local-0.1.0-rc.3.tgz
+npm install --save-dev sourcepath-local
 npx --no-install sourcepath doctor
 npx --no-install sourcepath setup
 npx --no-install sourcepath run
@@ -56,19 +56,10 @@ Generation starts disabled. Before enabling it, review the project and query for
 
 Run `npm ci` and `uv sync --locked --project services/retrieval` from the checkout. Use `npm run test:instrumentation`, `npm run smoke -w @sourcepath/inspector`, and `npm run build` for the relevant checks. Use disposable fixtures for mutation tests. See [contribution guidance](CONTRIBUTING.md), [security policy](SECURITY.md), and the [architecture](docs/architecture.md).
 
-Sourcepath is available under the [MIT license](LICENSE). The candidate package remains private until the owner approves publication. See the [RC3 verification report](docs/rc3-verification.md) for tested versions, limitations and release steps.
+Sourcepath is available under the [MIT license](LICENSE). See the [verification report](docs/rc3-verification.md) for tested versions and limitations.
 
 ## Alpha demo
 
 The [release notes](docs/alpha-release.md) describe the full local-evidence workflow. The full demo and social teaser show a successful SQLite write and a failed validation path with generation disabled. The full demo uses earlier release-candidate footage. Use the commands below for the alpha.
 
-Both videos are intended for the [alpha release assets](https://github.com/abiel13/sourcepath/releases/tag/v0.1.0-alpha.1) once the release is public.
-
-After publication, install from a supported project's directory with:
-
-```powershell
-npm install --save-dev sourcepath-local@alpha
-npx --no-install sourcepath doctor
-npx --no-install sourcepath setup
-npx --no-install sourcepath run
-```
+See the [alpha release](https://github.com/abiel13/sourcepath/releases/tag/v0.1.0-alpha.1) for release notes and demo availability.
