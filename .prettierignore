@@ -1,0 +1,14 @@
+node_modules
+.cache
+.husky/_
+**/next-env.d.ts
+.next
+.venv
+uv.lock
+package-lock.json
+*.png
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+.uv-cache/
+.vscode/

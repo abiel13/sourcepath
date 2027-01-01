@@ -1,0 +1,36 @@
+{
+  "package": "sourcepath-local",
+  "version": "0.1.0-rc.3",
+  "private": true,
+  "license": "MIT",
+  "sha256": "d9492c71301bfb16bf2875726c656a630150d0c471a437aab05a747fb7c66b52",
+  "bytes": 113979,
+  "verified_utc": "2027-01-01T14:26:33.1080009Z",
+  "archive_files": 70,
+  "archive_scan_findings": 0,
+  "installed_audit_full_findings": 0,
+  "installed_audit_runtime_findings": 0,
+  "independent_fixture_next": "16.5.3",
+  "cli_checks": [
+    "doctor",
+    "setup",
+    "setup",
+    "remove",
+    "remove",
+    "setup",
+    "unsupported doctor rejected",
+    "run"
+  ],
+  "browser_checks": [
+    "HTTP 201",
+    "request and route correlation",
+    "nested span and observed branch",
+    "source link",
+    "ranked retrieval",
+    "out-of-scope HTTP 403"
+  ],
+  "generation": "disabled",
+  "model": "cached BGE Small, offline",
+  "platform": "Windows x64",
+  "publication": "not performed"
+}

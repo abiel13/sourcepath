@@ -1,0 +1,38 @@
+[project]
+name = "sourcepath-retrieval"
+version = "0.1.0"
+requires-python = "==3.13.2"
+dependencies = [
+    "fastapi==0.170.9",
+    "google-genai==3.12.0",
+    "sentence-transformers==6.3.0",
+    "uvicorn==0.34.2",
+]
+
+[dependency-groups]
+dev = ["httpx==0.28.1", "pytest==9.2.0", "ruff==0.11.8", "mypy==1.15.0"]
+audit = ["pip-audit==2.9.0"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["torch.*", "transformers.*", "sentence_transformers.*", "google.genai.*"]
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["../../tests/backend"]

@@ -1,0 +1,13 @@
+{
+  "name": "sourcepath-fixture-notes",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  }
+}

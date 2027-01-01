@@ -1,0 +1,25 @@
+{
+  "status": 201,
+  "marker": "4bd44663-dd87-4627-b944-5dba11e3a4af:7120dc4b-59d9-4e65-b47b-34503c796431",
+  "route": {
+    "marker": "4bd44663-dd87-4627-b944-5dba11e3a4af:7120dc4b-59d9-4e65-b47b-34503c796431",
+    "path": "src/app/api/notes/route.ts",
+    "line": 3,
+    "column": 8
+  },
+  "branch": {
+    "path": "src/server/notes.ts",
+    "line": 2,
+    "column": 3,
+    "yes": {
+      "line": 2,
+      "column": 26
+    },
+    "no": null,
+    "site": "src/server/notes.ts:2:3",
+    "span": "0c573dad-1d66-453a-8109-2e088ab7f766",
+    "taken": ["yes"]
+  },
+  "location": "vscode://file/<fixture>/src/server/notes.ts:2:26",
+  "retrieval": "ranked source rendered with generation disabled and out-of-scope project rejected"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "@sourcepath/inspector",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/next.mjs dev",
+    "build": "node scripts/next.mjs build",
+    "start": "node scripts/next.mjs start",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit --project tsconfig.check.json",
+    "test": "node --experimental-strip-types --test ../../tests/frontend/*.test.ts",
+    "smoke": "playwright test",
+    "browser:install": "playwright install"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.7",
+    "@playwright/test": "1.59.1",
+    "@types/node": "22.20.2",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "autoprefixer": "10.4.21",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "postcss": "8.5.23",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.9.3"
+  }
+}

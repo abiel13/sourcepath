@@ -1,0 +1,304 @@
+{
+  "second": {
+    "interaction": "0d4ddb15-f198-46e6-b553-644e63562752",
+    "request": "154e0a94-3114-447b-9029-b152d4b0f10a",
+    "status": 201,
+    "route": {
+      "marker": "0d4ddb15-f198-46e6-b553-644e63562752:154e0a94-3114-447b-9029-b152d4b0f10a",
+      "path": "src/app/api/expenses/route.ts",
+      "line": 15,
+      "column": 8
+    },
+    "editor": "vscode://file/<fixture>/src/app/api/expenses/route.ts:15:8",
+    "frontend": "vscode://file/<fixture>/src/components/expense-form.tsx:22:3",
+    "spans": [
+      {
+        "path": "src/app/api/expenses/route.ts",
+        "line": 15,
+        "column": 8,
+        "name": "POST",
+        "id": "39dc6334-d960-45e6-a8e3-c414af31a458",
+        "parent": null,
+        "entered": 1,
+        "outcome": "returned",
+        "exited": 14
+      },
+      {
+        "path": "src/server/http.ts",
+        "name": "handle",
+        "line": 10,
+        "column": 8,
+        "id": "ca530b1f-2831-48d4-a04f-64741ccc95b8",
+        "parent": "39dc6334-d960-45e6-a8e3-c414af31a458",
+        "entered": 2,
+        "outcome": "returned",
+        "exited": 13
+      },
+      {
+        "path": "src/server/http.ts",
+        "name": "readJson",
+        "line": 5,
+        "column": 8,
+        "id": "4376e48f-403d-4b13-b895-70df9fd59359",
+        "parent": "ca530b1f-2831-48d4-a04f-64741ccc95b8",
+        "entered": 3,
+        "outcome": "returned",
+        "exited": 4
+      },
+      {
+        "path": "src/server/expense-service.ts",
+        "name": "createExpense",
+        "line": 33,
+        "column": 8,
+        "id": "d3068d49-9db0-4e2f-820b-d1bc611b18d2",
+        "parent": "ca530b1f-2831-48d4-a04f-64741ccc95b8",
+        "entered": 5,
+        "outcome": "returned",
+        "exited": 12
+      },
+      {
+        "path": "src/server/database.ts",
+        "name": "getDatabase",
+        "line": 26,
+        "column": 8,
+        "id": "139c529b-b3ac-44c2-ba31-04aba0c8f983",
+        "parent": "d3068d49-9db0-4e2f-820b-d1bc611b18d2",
+        "entered": 6,
+        "outcome": "returned",
+        "exited": 7
+      },
+      {
+        "path": "src/server/expense-service.ts",
+        "name": "getExpense",
+        "line": 27,
+        "column": 8,
+        "id": "d8324eee-70f2-4893-bdef-ca752f847377",
+        "parent": "d3068d49-9db0-4e2f-820b-d1bc611b18d2",
+        "entered": 8,
+        "outcome": "returned",
+        "exited": 11
+      },
+      {
+        "path": "src/server/database.ts",
+        "name": "getDatabase",
+        "line": 26,
+        "column": 8,
+        "id": "21592520-8cef-45f1-aec2-37c4debc901c",
+        "parent": "d8324eee-70f2-4893-bdef-ca752f847377",
+        "entered": 9,
+        "outcome": "returned",
+        "exited": 10
+      }
+    ],
+    "write": {
+      "operation": "insert",
+      "entity": "expenses",
+      "path": "src/server/expense-service.ts",
+      "line": 35,
+      "column": 3,
+      "id": "e6b0327c-9d15-4835-a2c6-2de43cf332cd",
+      "span": "d3068d49-9db0-4e2f-820b-d1bc611b18d2",
+      "outcome": "confirmed"
+    },
+    "branch": {
+      "path": "src/server/http.ts",
+      "line": 11,
+      "column": 3,
+      "kind": "try",
+      "yes": {
+        "line": 11,
+        "column": 7
+      },
+      "no": {
+        "line": 12,
+        "column": 17
+      },
+      "site": "src/server/http.ts:11:3",
+      "span": "ca530b1f-2831-48d4-a04f-64741ccc95b8",
+      "taken": [
+        "yes"
+      ]
+    }
+  },
+  "first": {
+    "interaction": "a1893339-29e9-49d3-8b4f-633c93a99248",
+    "request": "03a810ab-f7a5-4082-98ce-1b7a2f204307",
+    "status": 201,
+    "route": {
+      "marker": "a1893339-29e9-49d3-8b4f-633c93a99248:03a810ab-f7a5-4082-98ce-1b7a2f204307",
+      "path": "src/app/api/expenses/route.ts",
+      "line": 15,
+      "column": 8
+    },
+    "editor": "vscode://file/<fixture>/src/app/api/expenses/route.ts:15:8",
+    "frontend": "vscode://file/<fixture>/src/components/expense-form.tsx:22:3",
+    "spans": [
+      {
+        "path": "src/app/api/expenses/route.ts",
+        "line": 15,
+        "column": 8,
+        "name": "POST",
+        "id": "8c6e55dd-55bf-4c37-9922-eb5703cbdea5",
+        "parent": null,
+        "entered": 1,
+        "outcome": "returned",
+        "exited": 14
+      },
+      {
+        "path": "src/server/http.ts",
+        "name": "handle",
+        "line": 10,
+        "column": 8,
+        "id": "ba6d5cba-ef67-4302-908f-85e4d3cc0d22",
+        "parent": "8c6e55dd-55bf-4c37-9922-eb5703cbdea5",
+        "entered": 2,
+        "outcome": "returned",
+        "exited": 13
+      },
+      {
+        "path": "src/server/http.ts",
+        "name": "readJson",
+        "line": 5,
+        "column": 8,
+        "id": "e592411e-4d72-4fb2-ad64-51f87b5d9002",
+        "parent": "ba6d5cba-ef67-4302-908f-85e4d3cc0d22",
+        "entered": 3,
+        "outcome": "returned",
+        "exited": 4
+      },
+      {
+        "path": "src/server/expense-service.ts",
+        "name": "createExpense",
+        "line": 33,
+        "column": 8,
+        "id": "8c37921c-c274-4b04-8d9b-75f1cb9acb9a",
+        "parent": "ba6d5cba-ef67-4302-908f-85e4d3cc0d22",
+        "entered": 5,
+        "outcome": "returned",
+        "exited": 12
+      },
+      {
+        "path": "src/server/database.ts",
+        "name": "getDatabase",
+        "line": 26,
+        "column": 8,
+        "id": "1c565be3-f3e4-462a-986a-932961fef7ec",
+        "parent": "8c37921c-c274-4b04-8d9b-75f1cb9acb9a",
+        "entered": 6,
+        "outcome": "returned",
+        "exited": 7
+      },
+      {
+        "path": "src/server/expense-service.ts",
+        "name": "getExpense",
+        "line": 27,
+        "column": 8,
+        "id": "003b9156-25ed-4a20-b322-08432f67a2f4",
+        "parent": "8c37921c-c274-4b04-8d9b-75f1cb9acb9a",
+        "entered": 8,
+        "outcome": "returned",
+        "exited": 11
+      },
+      {
+        "path": "src/server/database.ts",
+        "name": "getDatabase",
+        "line": 26,
+        "column": 8,
+        "id": "f67777ee-d32c-4e64-b63f-ccb27516799c",
+        "parent": "003b9156-25ed-4a20-b322-08432f67a2f4",
+        "entered": 9,
+        "outcome": "returned",
+        "exited": 10
+      }
+    ],
+    "write": {
+      "operation": "insert",
+      "entity": "expenses",
+      "path": "src/server/expense-service.ts",
+      "line": 35,
+      "column": 3,
+      "id": "3e010c34-b1fd-4858-8f95-38d8686aba1e",
+      "span": "8c37921c-c274-4b04-8d9b-75f1cb9acb9a",
+      "outcome": "confirmed"
+    },
+    "branch": {
+      "path": "src/server/http.ts",
+      "line": 11,
+      "column": 3,
+      "kind": "try",
+      "yes": {
+        "line": 11,
+        "column": 7
+      },
+      "no": {
+        "line": 12,
+        "column": 17
+      },
+      "site": "src/server/http.ts:11:3",
+      "span": "ba6d5cba-ef67-4302-908f-85e4d3cc0d22",
+      "taken": [
+        "yes"
+      ]
+    }
+  },
+  "dispatchOrder": [
+    "A",
+    "B"
+  ],
+  "browserCompletionOrder": [
+    "B",
+    "A"
+  ],
+  "validationFailure": {
+    "status": 400,
+    "clientRejected": true,
+    "serverRejected": "readJson",
+    "fixture": "Playwright substituted malformed JSON in the real outgoing request.",
+    "branch": {
+      "path": "src/server/http.ts",
+      "line": 11,
+      "column": 3,
+      "kind": "try",
+      "yes": {
+        "line": 11,
+        "column": 7
+      },
+      "no": {
+        "line": 12,
+        "column": 17
+      },
+      "site": "src/server/http.ts:11:3",
+      "span": "c666fe23-d8c5-4fd3-b53c-06bdb998308f",
+      "taken": [
+        "yes",
+        "no"
+      ]
+    }
+  },
+  "update": {
+    "operation": "update",
+    "entity": "expenses",
+    "path": "src/server/expense-service.ts",
+    "line": 43,
+    "column": 18,
+    "id": "ffe59214-680a-4301-84a4-67a86d657a41",
+    "span": "17c1c14f-5636-46c0-a852-7a971f181bed",
+    "outcome": "confirmed"
+  },
+  "failedWrite": {
+    "operation": "insert",
+    "entity": "expenses",
+    "path": "src/server/expense-service.ts",
+    "line": 35,
+    "column": 3,
+    "id": "19d3cd80-f2c2-4ea8-93a4-8d934aa65a37",
+    "span": "683be75d-b3bb-4dc9-8be6-1a7514f37e24",
+    "outcome": "failed"
+  },
+  "privacy": {
+    "payloadValuesAbsent": true,
+    "inspectRequests": 7,
+    "liveGeneration": false,
+    "sqliteReadbackVerified": true
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "sourcepath",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@10.9.4",
+  "engines": {
+    "node": "22.21.1",
+    "npm": "10.9.4"
+  },
+  "workspaces": [
+    "apps/inspector"
+  ],
+  "scripts": {
+    "dev:target": "node scripts/launch-instrumented.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w @sourcepath/inspector",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
+    "format": "prettier --write . && uv run --project services/retrieval ruff format services/retrieval tests/backend",
+    "format:check": "prettier --check . && uv run --project services/retrieval ruff format --check services/retrieval tests/backend",
+    "lint": "npm run lint -w @sourcepath/inspector && uv run --project services/retrieval ruff check services/retrieval tests/backend",
+    "typecheck": "npm run typecheck -w @sourcepath/inspector && uv run --project services/retrieval mypy --config-file services/retrieval/pyproject.toml services/retrieval/src",
+    "test": "npm run test:instrumentation && npm run test -w @sourcepath/inspector && uv run --project services/retrieval pytest -c services/retrieval/pyproject.toml tests/backend",
+    "test:instrumentation": "node --test tests/instrumentation/*.test.mjs",
+    "prepare": "husky",
+    "hooks:check": "node scripts/check-hooks.mjs"
+  },
+  "devDependencies": {
+    "@babel/generator": "8.1.9",
+    "@babel/traverse": "8.1.8",
+    "@babel/types": "8.1.8",
+    "@commitlint/cli": "20.5.3",
+    "@commitlint/config-conventional": "20.5.3",
+    "husky": "9.1.7",
+    "lint-staged": "16.1.2",
+    "prettier": "3.8.3"
+  },
+  "dependencies": {
+    "@babel/parser": "8.1.9",
+    "next": "16.5.3"
+  },
+  "license": "MIT"
+}
