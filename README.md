@@ -2,6 +2,20 @@
 
 Sourcepath is a local developer inspector for Next.js applications. It places your running app beside a source viewer and shows supported execution events, HTTP outcomes, SQLite operations and ranked code matches for an interaction.
 
+## Demo
+
+See the embedded preview, observed execution, ranked source and SQLite evidence
+in the 83-second walkthrough.
+
+https://github.com/user-attachments/assets/6a935e11-ce1a-474d-b7df-5d3fd864bdb7
+
+<details>
+<summary>Video thumbnail and link</summary>
+
+[![Sourcepath walkthrough](https://raw.githubusercontent.com/abiel13/sourcepath/main/docs/assets/sourcepath-demo.png)](https://github.com/user-attachments/assets/6a935e11-ce1a-474d-b7df-5d3fd864bdb7)
+
+</details>
+
 ## Requirements
 
 Install Node 22.21.1, npm 10.9.4, Python 3.13.2 and uv 0.7.5. The verified setup

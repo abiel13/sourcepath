@@ -1,4 +1,10 @@
-# Sourcepath 0.1.0-alpha.1
+# Release notes
+
+## 0.1.1-alpha.1
+
+Documentation patch with the official walkthrough, revised quick start and consolidated technical reference. Runtime code and dependencies are unchanged.
+
+## 0.1.0-alpha.1
 
 The alpha supports Windows x64, Node 22.21.1 and Next.js 16.2.6 or 16.5.3 App Router with Webpack development mode.
 
