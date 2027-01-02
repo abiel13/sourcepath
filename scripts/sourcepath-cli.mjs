@@ -182,7 +182,7 @@ async function run(flags, target) {
     process.platform === "win32" &&
     parse(cache).root.toLowerCase() !== parse(root).root.toLowerCase();
   const inspector = stageInspector(
-    crossDrive ? join(dirname(root), ".cache", "sourcepath") : cache,
+    crossDrive ? join(project, ".cache", "sourcepath") : cache,
   );
   const workers = new Set();
   let stopping = false;
