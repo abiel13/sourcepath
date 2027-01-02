@@ -15,7 +15,7 @@ import {
 import { createRequire } from "node:module";
 import { createServer } from "node:net";
 import { homedir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, parse, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { detectProject } from "../detect-build-system.mjs";
 
@@ -177,7 +177,13 @@ async function run(flags, target) {
       throw new Error("Python setup failed. Check uv, Python 3.13.2, and the dependency cache.");
   }
   await Promise.all((tracesOnly ? [3000, 3100] : [3000, 3100, 8100]).map(freePort));
-  const inspector = stageInspector(cache);
+  // Next's Webpack entry paths must be relative to its working directory on Windows.
+  const crossDrive =
+    process.platform === "win32" &&
+    parse(cache).root.toLowerCase() !== parse(root).root.toLowerCase();
+  const inspector = stageInspector(
+    crossDrive ? join(dirname(root), ".cache", "sourcepath") : cache,
+  );
   const workers = new Set();
   let stopping = false;
   function stop(code) {
