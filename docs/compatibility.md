@@ -4,10 +4,11 @@ The compatibility candidate uses Node 22.21.1 and npm 10.9.4. The matrix covers
 independent fixtures and actual browser events. The preceding published alpha
 verified Webpack on Windows with Next.js 16.2.6 and 16.5.3.
 
-The 0.3.0 RC1 live Codex test used Windows x64 and a Next.js 16.5.3 Webpack
-fixture. It verified ChatGPT sign-in, explicit approval and a grounded trace-only
-explanation. The Ubuntu rows below describe the earlier tracing compatibility
-candidate. macOS and Linux Codex execution remain unverified.
+Live Codex verification used Windows x64 and a Next.js 16.5.3 Webpack fixture.
+It covered ChatGPT sign-in, explicit approval, observed runtime evidence,
+filtered retrieved excerpts, and citation navigation to VS Code. macOS and
+Linux Codex execution remain unverified. The WSL2 rows below describe the
+earlier tracing compatibility candidate.
 
 | OS                      | Target                        | Bundler                     | Candidate browser verification                                         |
 | ----------------------- | ----------------------------- | --------------------------- | ---------------------------------------------------------------------- |
