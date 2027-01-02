@@ -43,7 +43,7 @@ const runtime = [
 const babel = ["@babel/generator", "@babel/traverse", "@babel/types"];
 const manifest = {
   name: "sourcepath-local",
-  version: alpha ? "0.1.1-alpha.1" : "0.1.0-rc.3",
+  version: alpha ? "0.3.0-alpha.1" : "0.3.0-rc.1",
   private: !alpha,
   license: "MIT",
   ...(alpha
@@ -54,7 +54,7 @@ const manifest = {
     : source.repository
       ? { repository: source.repository }
       : {}),
-  description: "Local-first execution inspector for opted-in Next.js Webpack development",
+  description: "Local execution inspector for Next.js and React development",
   bin: { sourcepath: "scripts/sourcepath-cli.mjs" },
   engines: source.engines,
   dependencies: {
@@ -72,10 +72,14 @@ const files = [
   "SECURITY.md",
   ".env.example",
   "docs/architecture.md",
+  "docs/compatibility.md",
+  "docs/agent-explanations.md",
   "docs/alpha-release.md",
   "scripts/sourcepath-cli.mjs",
   "detect-build-system.mjs",
   "next-webpack-adapter.mjs",
+  "next-turbopack-adapter.mjs",
+  "vite-adapter.mjs",
   "sourcepath-loader.cjs",
   "instrumentation",
   "apps/inspector/src",
@@ -100,7 +104,9 @@ for (const item of files) {
       !/(?:^\.|^__pycache__$|^evaluate\.py$|^eval\.md$|\.pyc$|\.json$|\.sqlite(?:-.*)?$)/.test(
         basename(file),
       ) ||
-      [".env.example", "package.json", "tsconfig.json"].includes(basename(file)),
+      [".env.example", "package.json", "tsconfig.json", "tsconfig.check.json"].includes(
+        basename(file),
+      ),
   });
 }
 mkdirSync(out, { recursive: true });

@@ -1,5 +1,9 @@
 name: Check
-on: [pull_request, workflow_dispatch]
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: ["release/0.3.0-alpha.1"]
 permissions:
   contents: read
 jobs:
@@ -27,19 +31,59 @@ jobs:
       - run: npm run check
       - run: npm run browser:install -w @sourcepath/inspector -- --with-deps chromium
       - run: npm run smoke -w @sourcepath/inspector
-      - name: Verify packaged CLI in independent Next.js fixture
+  compatibility:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-15, ubuntu-24.04]
+        adapter: [webpack, turbopack, vite]
+    runs-on: ${{ matrix.os }}
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --global npm@10.9.4
+      - run: npm ci
+      - if: runner.os == 'Linux'
+        run: npm run browser:install -w @sourcepath/inspector -- --with-deps chromium
+      - if: runner.os != 'Linux'
+        run: npm run browser:install -w @sourcepath/inspector -- chromium
+      - run: node scripts/pack-release.mjs .cache/compatibility-package
+      - name: Install and verify independent fixture
         env:
-          SOURCEPATH_PACK_ALPHA: "1"
-          SOURCEPATH_RELEASE_REPOSITORY: https://github.com/${{ github.repository }}
+          ADAPTER: ${{ matrix.adapter }}
         run: |
-          node scripts/pack-release.mjs "$RUNNER_TEMP/package"
-          cp -R tests/fixtures/independent-next "$RUNNER_TEMP/fixture"
+          fixture=independent-next
+          if [ "$ADAPTER" = vite ]; then fixture=independent-vite; fi
+          cp -R "tests/fixtures/$fixture" "$RUNNER_TEMP/fixture"
+          archive="$PWD/.cache/compatibility-package/sourcepath-local-0.3.0-rc.1.tgz"
+          verifier="$PWD/scripts/verify-compatibility.mjs"
           cd "$RUNNER_TEMP/fixture"
-          npm install --save-dev "$RUNNER_TEMP/package/sourcepath-local-0.1.1-alpha.1.tgz"
-          npm audit
-          npm audit --omit=dev
+          if [ "$ADAPTER" = turbopack ]; then npm pkg set 'scripts.dev=next dev'; fi
+          npm install --save-dev --prefer-online --prefer-offline=false "$archive"
           npx --no-install sourcepath doctor
           npx --no-install sourcepath setup
           npx --no-install sourcepath setup
+          node "$verifier" "$PWD" "$ADAPTER"
+          if [ "$ADAPTER" = vite ]; then
+            npm run build
+            emitted=(dist)
+          else
+            npx --no-install next build "--$ADAPTER"
+            emitted=(.next/server .next/static)
+          fi
+          if grep -R -E --include='*.js' 'sourcepath\.runtime\.v1|sourcepath\.submit\.v1|x-sourcepath-correlation|x-sourcepath-route-entry' "${emitted[@]}"; then
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
           npx --no-install sourcepath remove
           npx --no-install sourcepath remove
+          npm audit
+          npm audit --omit=dev

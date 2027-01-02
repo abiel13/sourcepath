@@ -2,7 +2,7 @@
 
 ## Process and setup
 
-The CLI detects the supported Next.js version, `src/app` layout and explicit Webpack development script. Setup creates a removable config when no Next config exists. Existing configs can import `withSourcepath` from the path supplied in `SOURCEPATH_ADAPTER_PATH` when `SOURCEPATH_INSTRUMENT=1`. The adapter accepts the Next config and absolute project root. Pass `--existing-adapter` to the launcher after integrating it.
+The CLI reads the target package's development script and installed framework version. It dispatches directly to the selected development server with fixed loopback ports. Next.js setup creates a removable config when no Next config exists. Existing configs can import `withSourcepath` from the path supplied in `SOURCEPATH_ADAPTER_PATH` when `SOURCEPATH_INSTRUMENT=1`. The adapter accepts the Next config and absolute project root. Pass `--existing-adapter` to the launcher after integrating it.
 
 For an existing ESM config, preserve the current configuration and wrap it only
 when the launcher opts in.
@@ -18,14 +18,23 @@ export default process.env.SOURCEPATH_INSTRUMENT === "1" && process.env.SOURCEPA
   : config;
 ```
 
-Run `npx sourcepath run --existing-adapter` after applying the wrapper. Review
+Run `npx sourcepath run --traces-only --existing-adapter` after applying the wrapper. Review
 the target's Next.js configuration requirements before enabling the adapter.
 
 The launcher starts the target on 3000, the inspector on 3100 and FastAPI on 8100, bound to loopback. `run --traces-only` skips Python initialization. The inspector connects to the target in an iframe. Browser framing policies can prevent embedding.
 
+The Vite launcher uses `createServer` with an inline, serve-only plugin. Vite loads
+the app's config and React plugin through its normal config pipeline. Sourcepath
+uses a pre-transform hook for project JSX and TSX under `src` and leaves SSR
+modules alone. The plugin returns the shared client transform's source map.
+
 ## Instrumentation and evidence
 
-The development-only Webpack loader transforms supported client components and Node server modules. It adds markers at supported handler, function, await, branch and SQLite statement sites. Production and Edge builds do not receive the loader. Source locations refer to the original files.
+Webpack registers the shared loader with its development compiler. Turbopack
+registers the same loader with public `turbopack.rules` for browser JSX/TSX and
+Node route and server modules. The transforms add markers at supported handler,
+function, await, branch and SQLite statement sites. Source locations refer to
+the original files. Production and Edge are excluded from the loader rules.
 
 The preview bridge checks the message origin and source. Supported form submissions receive an interaction ID. Mutation requests carry a request ID and correlation header. Server spans use AsyncLocalStorage to retain parent relationships across supported asynchronous work. The response carries bounded metadata back to the inspector. Client await sites retain explicit submission context. The inspector matches events by interaction and request ID and displays incomplete evidence when events are missing.
 
@@ -41,4 +50,7 @@ Trace payloads contain bounded metadata and source locations. They omit request 
 
 The Webpack adapter and loader own transform registration. The instrumentation modules own supported syntax and runtime helpers. Add a synthetic fixture and a production-isolation test when extending a transform. The typed API contracts define the inspector and retrieval boundary.
 
-Turbopack, Edge, production tracing, arbitrary React state and unsupported callback or request shapes are outside the verified scope. Missing events can leave traces incomplete. Local source links target VS Code.
+Vite does not add server route or database instrumentation. Edge, production
+tracing, arbitrary React state and unsupported callback or request shapes are
+outside scope. Missing events can leave traces incomplete. Local source links
+target VS Code.

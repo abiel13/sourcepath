@@ -2,19 +2,20 @@ const { join, relative, sep } = require("node:path");
 
 module.exports = function sourcepathLoader(source, inputSourceMap) {
   const callback = this.async();
-  const fileName = relative(this.rootContext, this.resourcePath).split(sep).join("/");
-  const server = this.getOptions().server === true;
+  const { projectRoot = this.rootContext, server, runtimePackage } = this.getOptions();
+  const fileName = relative(projectRoot, this.resourcePath).split(sep).join("/");
   const route = /^src\/app\/(?:(?:[A-Za-z0-9_-]+|\[[A-Za-z0-9_-]+\])\/)*route\.[jt]s$/.test(
     fileName,
   );
   const supported = server
     ? route || /^src\/server\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.[jt]s$/.test(fileName)
     : /^src\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.[jt]sx$/.test(fileName);
-  if (!supported) {
+  if (!supported || /(?:^|\/)(?:node_modules|vendor|generated)(?:\/|$)/.test(fileName)) {
     callback(null, source, inputSourceMap);
     return;
   }
   for (const dependency of [
+    "client-transform.mjs",
     "transform.mjs",
     "submit-runtime.mjs",
     "route-transform.mjs",
@@ -28,27 +29,20 @@ module.exports = function sourcepathLoader(source, inputSourceMap) {
     ? route
       ? import("./instrumentation/route-transform.mjs")
       : import("./instrumentation/server-transform.mjs")
-    : import("./instrumentation/transform.mjs")
+    : import("./instrumentation/client-transform.mjs")
   )
     .then((module) => {
-      const runtimePath = join(__dirname, "instrumentation", "server-spans.mjs");
+      const runtimePath = runtimePackage
+        ? `${runtimePackage}/instrumentation/server-spans.mjs`
+        : join(__dirname, "instrumentation", "server-spans.mjs");
       const result = server
         ? (route ? module.instrumentRoute : module.instrumentServerFunctions)(
             source,
             fileName,
             runtimePath,
           )
-        : module.instrumentSource(source, fileName);
-      const bootstrap = [
-        result.instrumentedCount || result.submitCount
-          ? join(__dirname, "apps", "inspector", "public", "sourcepath-click-bridge.js")
-          : null,
-        result.submitCount ? join(__dirname, "instrumentation", "submit-runtime.mjs") : null,
-      ]
-        .filter(Boolean)
-        .map((file) => `\nimport ${JSON.stringify(file)};`)
-        .join("");
-      callback(null, result.code + bootstrap, result.map ?? inputSourceMap);
+        : module.instrumentClient(source, fileName, runtimePackage);
+      callback(null, result.code, result.map ?? inputSourceMap);
     })
     .catch((error) => callback(error));
 };

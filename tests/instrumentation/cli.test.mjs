@@ -38,10 +38,14 @@ test("CLI setup is reversible and preserves edited or unsupported projects", (t)
   writeFileSync(config, generated);
   assert.equal(run("remove").status, 0);
   assert.equal(run("remove").status, 0);
+  writeFileSync(config, "export default { reactStrictMode: true };\n");
+  assert.notEqual(run("setup").status, 0);
+  assert.notEqual(run("remove").status, 0);
+  assert.equal(readFileSync(config, "utf8"), "export default { reactStrictMode: true };\n");
   writeFileSync(
     join(project, "package.json"),
     JSON.stringify({ ...manifest, scripts: { dev: "next dev" } }),
   );
-  assert.notEqual(run("doctor").status, 0);
+  assert.match(run("doctor").stdout, /turbopack/);
   assert.notEqual(run("setup").status, 0);
 });

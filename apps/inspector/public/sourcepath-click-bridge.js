@@ -81,18 +81,21 @@
     document.addEventListener(
       "click",
       (event) => {
-        const element =
-          event.target instanceof Element
-            ? event.target.closest("button[data-sourcepath-label], a[data-sourcepath-label]")
-            : null;
+        const element = event.target instanceof Element ? event.target.closest("button, a") : null;
         if (
+          !event.isTrusted ||
           !element ||
           element.closest("[contenteditable], form") ||
           element.querySelector("input, textarea, select, [contenteditable]")
         )
           return;
-        const label = element.getAttribute("data-sourcepath-label")?.trim();
-        if (!label || label.length > 100 || /[\r\n]/.test(label)) return;
+        const customLabel = element.getAttribute("data-sourcepath-label")?.trim();
+        const label =
+          customLabel && customLabel.length <= 100 && !/[\r\n]/.test(customLabel)
+            ? customLabel
+            : element.tagName === "BUTTON"
+              ? "Click button"
+              : "Click link";
         const route = location.pathname;
         if (!/^\/(?:[a-zA-Z][a-zA-Z-]*\/?)*$/.test(route) || route.length > 256) return;
 

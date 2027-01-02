@@ -15,13 +15,25 @@ function detect(pkg) {
   }
 }
 
-test("detects explicit Next.js Webpack development builds", () => {
+test("distinguishes explicit and default Next.js bundlers", () => {
   assert.equal(
     detect({ scripts: { dev: "next dev --webpack -p 3000" }, dependencies: { next: "16.2.6" } }),
     "next-webpack",
   );
   assert.equal(
     detect({ scripts: { dev: "next dev" }, dependencies: { next: "16.2.6" } }),
+    "next-turbopack",
+  );
+  assert.equal(
+    detect({ scripts: { dev: "next dev" }, dependencies: { next: "15.5.0" } }),
+    "next-webpack",
+  );
+  assert.equal(
+    detect({ scripts: { dev: "next dev --turbo" }, dependencies: { next: "15.5.0" } }),
+    "next-turbopack",
+  );
+  assert.equal(
+    detect({ scripts: { dev: "next dev --turbo --webpack" }, dependencies: { next: "16.5.3" } }),
     "unsupported",
   );
   assert.equal(
@@ -29,4 +41,11 @@ test("detects explicit Next.js Webpack development builds", () => {
     "unsupported",
   );
   assert.equal(detect({ scripts: { dev: "next dev --webpack" } }), "unsupported");
+});
+
+test("requires a direct React Vite app command", () => {
+  const dependencies = { react: "19.2.8", "react-dom": "19.2.8", vite: "7.3.8" };
+  assert.equal(detect({ scripts: { dev: "vite --port 5173" }, dependencies }), "react-vite");
+  assert.equal(detect({ scripts: { dev: "vite --config other.ts" }, dependencies }), "unsupported");
+  assert.equal(detect({ scripts: { dev: "vite && echo done" }, dependencies }), "unsupported");
 });

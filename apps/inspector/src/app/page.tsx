@@ -3,6 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { localUrl, projectPath } from "@/lib/local";
 import { synthetic } from "@/lib/fixture";
 import { inspect, type Inspection } from "@/lib/inspect";
+import { safeSourcePath } from "@/lib/agent-evidence";
+import { editorLocation } from "@/lib/editor-location";
 import {
   clickQuery,
   parseClickMessage,
@@ -12,6 +14,7 @@ import {
 } from "@/lib/interaction";
 import { CodeSnippet } from "@/components/code-snippet";
 import { Explanation } from "@/components/explanation";
+import { AgentExplanation } from "@/components/agent-explanation";
 import { RuntimeTrace } from "@/components/runtime-trace";
 import { parseRequestEvent, RequestTrace, type RequestEvent } from "@/components/request-trace";
 import { appendSpan, parseSpan, SpanTimeline, type SpanEvent } from "@/components/span-timeline";
@@ -706,6 +709,16 @@ export default function Home() {
                         />
                       </RuntimeTrace>
                     )}
+                    <div hidden={tab === "Source"}>
+                      <AgentExplanation
+                        key={captured?.interactionId ?? inspection?.interaction_id ?? "agent"}
+                        matches={inspection?.matches ?? []}
+                        traces={traceEvents}
+                        requests={requestEvents}
+                        directory={path}
+                        openSource={openRetrievedSource}
+                      />
+                    </div>
                     {tab === "Trace" && traceEvents.length > 0 && inspection?.explanation && (
                       <details className="traceExplanation">
                         <summary>Generated explanation</summary>
@@ -737,6 +750,19 @@ export default function Home() {
                           focusLine={highlightedLine}
                         />
                         <div className="actions">
+                          {safeSourcePath(inspection.matches[selectedSource].path) && (
+                            <a
+                              className="sourceJump"
+                              href={editorLocation(
+                                path,
+                                inspection.matches[selectedSource].path,
+                                highlightedLine ?? inspection.matches[selectedSource].start_line,
+                                1,
+                              )}
+                            >
+                              Open in VS Code
+                            </a>
+                          )}
                           <button disabled>Edit inline</button>
                           <button disabled>Review diff</button>
                           <button disabled>Save</button>
